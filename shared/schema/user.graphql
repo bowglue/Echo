@@ -1,0 +1,29 @@
+type UserResponse {
+  id: UUID!
+  username: String!
+  email: String!
+  createdAt: Time!
+  updatedAt: Time!
+}
+
+extend type Query {
+  getUser(id: UUID!): UserResponse
+  getUsers: [UserResponse!]!
+}
+
+input CreateUserRequest {
+  username: String!
+  email: String!
+}
+
+input UpdateUserRequest {
+  id: UUID!
+  username: String
+  email: String
+}
+
+extend type Mutation {
+  createUser(user: CreateUserRequest!): UserResponse!
+  updateUser(user: UpdateUserRequest!): UserResponse!
+  deleteUser(id: UUID!): UserResponse!
+}

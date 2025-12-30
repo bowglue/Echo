@@ -1,0 +1,32 @@
+schema:
+  - ../shared/schema/*.graphql
+
+exec:
+  filename: internal/graph/generated/generated.go
+  package: generated
+
+model:
+  filename: internal/graph/generated/models_gen.go
+  package: generated
+
+models:
+  UUID:
+    model:
+      - github.com/99designs/gqlgen/graphql.UUID
+
+  # User Models
+  CreateUserRequest:
+    model:
+      - echo/internal/feature/user/dto.CreateUserRequest
+  UserResponse:
+    model:
+      - echo/internal/feature/user/dto.UserResponse
+  UpdateUserRequest:
+    model:
+      - echo/internal/feature/user/dto.UpdateUserRequest
+
+resolver:
+  layout: follow-schema
+  dir: internal/graph/resolvers
+  package: resolvers
+  filename_template: "{name}_resolvers.go"
